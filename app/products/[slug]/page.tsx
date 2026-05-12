@@ -59,7 +59,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           {/* Gallery */}
-          <ProductGallery productName={product.name} />
+          <ProductGallery productName={product.name} categorySlug={product.categorySlug} productSlug={product.slug} />
 
           {/* Details */}
           <div className="flex flex-col gap-6">
