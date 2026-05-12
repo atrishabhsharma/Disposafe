@@ -31,33 +31,33 @@ export function EnquiryFloatingButton() {
       {open && (
         <>
           <div className="fixed inset-0 z-40 bg-black/50" onClick={() => setOpen(false)} />
-          <div className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-sm bg-surface border-l border-white/10 flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <h3 className="font-heading font-semibold text-white">Enquiry List</h3>
-              <button onClick={() => setOpen(false)} className="text-muted hover:text-white text-xl leading-none">×</button>
+          <div className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-sm flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.2)]" style={{background:'#FFFFFF', borderLeft:'1px solid rgba(11,28,46,0.1)'}}>
+            <div className="flex items-center justify-between p-5" style={{borderBottom:'1px solid rgba(11,28,46,0.08)'}}>
+              <h3 className="font-heading font-semibold" style={{color:'#0B1C2E'}}>Enquiry List</h3>
+              <button onClick={() => setOpen(false)} className="text-xl leading-none transition-colors" style={{color:'#52707F'}}>×</button>
             </div>
             <div className="flex-1 overflow-y-auto p-4">
               {items.length === 0 ? (
                 <div className="text-center py-12">
-                  <p className="text-muted text-sm">No products added yet.</p>
-                  <Link href="/products" className="text-accent text-sm hover:underline mt-2 block">Browse Products →</Link>
+                  <p className="text-sm" style={{color:'#52707F'}}>No products added yet.</p>
+                  <Link href="/products" className="text-sm hover:underline mt-2 block" style={{color:'#0A7EA4'}}>Browse Products →</Link>
                 </div>
               ) : (
                 <ul className="space-y-3">
                   {items.map((item) => (
-                    <li key={item.slug} className="flex items-start justify-between gap-3 p-3 rounded-[8px] bg-white/5 border border-white/8">
+                    <li key={item.slug} className="flex items-start justify-between gap-3 p-3 rounded-[8px]" style={{background:'#F5F9FC', border:'1px solid rgba(11,28,46,0.08)'}}>
                       <div>
-                        <p className="text-white text-sm font-medium">{item.name}</p>
-                        <p className="text-muted text-xs mt-0.5">{item.categorySlug}</p>
+                        <p className="text-sm font-medium" style={{color:'#0B1C2E'}}>{item.name}</p>
+                        <p className="text-xs mt-0.5" style={{color:'#7A95AA'}}>{item.categorySlug}</p>
                       </div>
-                      <button onClick={() => removeItem(item.slug)} className="text-muted hover:text-red-400 text-sm transition-colors flex-shrink-0">×</button>
+                      <button onClick={() => removeItem(item.slug)} className="text-sm transition-colors flex-shrink-0 hover:text-red-500" style={{color:'#7A95AA'}}>×</button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
             {items.length > 0 && (
-              <div className="p-4 border-t border-white/10">
+              <div className="p-4" style={{borderTop:'1px solid rgba(11,28,46,0.08)'}}>
                 <Link
                   href="/contact"
                   className="flex items-center justify-center gap-2 w-full bg-primary hover:bg-accent text-white py-3 rounded-[8px] text-sm font-semibold transition-colors"

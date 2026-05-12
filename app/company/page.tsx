@@ -116,7 +116,7 @@ export default function CompanyPage() {
                 { title: 'Full Batch Traceability', desc: 'Every finished unit is traceable to its raw material lot, production shift, and sterilisation cycle — supporting post-market surveillance and recall management.' },
               ].map((item) => (
                 <div key={item.title} className="p-5 rounded-[12px] rounded-xl transition-colors" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.08)"}}>
-                  <h4 className="font-heading font-semibold text-white text-sm mb-2">{item.title}</h4>
+                  <h4 className="font-heading font-semibold text-sm mb-2" style={{color:"#060E1A"}}>{item.title}</h4>
                   <p className="text-sm leading-relaxed" style={{color:"#52707F"}}>{item.desc}</p>
                 </div>
               ))}
@@ -143,7 +143,7 @@ export default function CompanyPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="font-heading font-semibold text-white text-sm">{v.title}</h3>
+              <h3 className="font-heading font-semibold text-sm" style={{color:"#0B1C2E"}}>{v.title}</h3>
               <p className="text-muted text-xs leading-relaxed flex-1">{v.desc}</p>
             </div>
           ))}

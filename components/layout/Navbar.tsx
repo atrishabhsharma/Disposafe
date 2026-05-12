@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -30,6 +30,8 @@ export function Navbar() {
   const [productOpen, setProductOpen] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(false);
   const pathname = usePathname();
+  const productTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const companyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -81,26 +83,31 @@ export function Navbar() {
             {/* Products Dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setProductOpen(true)}
-              onMouseLeave={() => setProductOpen(false)}
+              onMouseEnter={() => {
+                if (productTimer.current) clearTimeout(productTimer.current);
+                setProductOpen(true);
+              }}
+              onMouseLeave={() => {
+                productTimer.current = setTimeout(() => setProductOpen(false), 120);
+              }}
             >
-              <button className="flex items-center gap-1 px-3 py-2 text-sm transition-colors rounded-md" style={{ color: '#3A5568' }}>
+              <button className="flex items-center gap-1 px-3 py-2 text-sm transition-colors rounded-md hover:bg-[rgba(11,28,46,0.05)] hover:text-[#0B1C2E]" style={{ color: '#3A5568' }}>
                 Products
                 <svg className={`w-3.5 h-3.5 transition-transform ${productOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
               {productOpen && (
-                <div className="absolute top-full left-0 mt-2 w-56 rounded-[4px] overflow-hidden" style={{ background: '#FFFFFF', border: '1px solid rgba(11,28,46,0.1)', boxShadow: '0 8px 32px rgba(11,28,46,0.12)' }}>
+                <div className="absolute top-full left-0 mt-0 w-56 rounded-[4px] overflow-hidden" style={{ background: '#FFFFFF', border: '1px solid rgba(11,28,46,0.1)', boxShadow: '0 8px 32px rgba(11,28,46,0.12)' }}>
                   <div className="p-2">
-                    <Link href="/products" className="block px-3 py-2 text-sm font-semibold rounded-lg mb-1" style={{ color: '#0A7EA4' }}>
+                    <Link href="/products" className="block px-3 py-2 text-sm font-semibold rounded-[4px] mb-1 transition-colors hover:bg-[rgba(10,126,164,0.08)]" style={{ color: '#0A7EA4' }}>
                       All Products →
                     </Link>
                     {productLinks.map((l) => (
                       <Link
                         key={l.href}
                         href={l.href}
-                        className="block px-3 py-2 text-sm rounded-lg transition-colors" style={{ color: '#3A5568' }}
+                        className="block px-3 py-2 text-sm rounded-[4px] transition-all hover:bg-[rgba(10,126,164,0.08)] hover:text-[#0A7EA4] hover:pl-4" style={{ color: '#3A5568' }}
                       >
                         {l.label}
                       </Link>
@@ -113,8 +120,13 @@ export function Navbar() {
             {/* Company Dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setCompanyOpen(true)}
-              onMouseLeave={() => setCompanyOpen(false)}
+              onMouseEnter={() => {
+                if (companyTimer.current) clearTimeout(companyTimer.current);
+                setCompanyOpen(true);
+              }}
+              onMouseLeave={() => {
+                companyTimer.current = setTimeout(() => setCompanyOpen(false), 120);
+              }}
             >
               <button className="flex items-center gap-1 px-3 py-2 text-sm transition-colors rounded-md" style={{ color: '#3A5568' }}>
                 Company
@@ -123,13 +135,13 @@ export function Navbar() {
                 </svg>
               </button>
               {companyOpen && (
-                <div className="absolute top-full left-0 mt-2 w-48 rounded-[4px] overflow-hidden" style={{ background: '#FFFFFF', border: '1px solid rgba(11,28,46,0.1)', boxShadow: '0 8px 32px rgba(11,28,46,0.12)' }}>
+                <div className="absolute top-full left-0 mt-0 w-48 rounded-[4px] overflow-hidden" style={{ background: '#FFFFFF', border: '1px solid rgba(11,28,46,0.1)', boxShadow: '0 8px 32px rgba(11,28,46,0.12)' }}>
                   <div className="p-2">
                     {companyLinks.map((l) => (
                       <Link
                         key={l.href}
                         href={l.href}
-                        className="block px-3 py-2 text-sm rounded-lg transition-colors" style={{ color: '#3A5568' }}
+                        className="block px-3 py-2 text-sm rounded-[4px] transition-all hover:bg-[rgba(10,126,164,0.08)] hover:text-[#0A7EA4] hover:pl-4" style={{ color: '#3A5568' }}
                       >
                         {l.label}
                       </Link>
@@ -139,13 +151,13 @@ export function Navbar() {
               )}
             </div>
 
-            <Link href="/oem" className="px-3 py-2 text-sm transition-colors rounded-md" style={{ color: '#3A5568' }}>
+            <Link href="/oem" className="px-3 py-2 text-sm transition-colors rounded-md hover:bg-[rgba(11,28,46,0.05)] hover:text-[#0B1C2E]" style={{ color: '#3A5568' }}>
               OEM / Partners
             </Link>
-            <Link href="/catalogue" className="px-3 py-2 text-sm transition-colors rounded-md" style={{ color: '#3A5568' }}>
+            <Link href="/catalogue" className="px-3 py-2 text-sm transition-colors rounded-md hover:bg-[rgba(11,28,46,0.05)] hover:text-[#0B1C2E]" style={{ color: '#3A5568' }}>
               Resources
             </Link>
-            <Link href="/contact" className="px-3 py-2 text-sm transition-colors rounded-md" style={{ color: '#3A5568' }}>
+            <Link href="/contact" className="px-3 py-2 text-sm transition-colors rounded-md hover:bg-[rgba(11,28,46,0.05)] hover:text-[#0B1C2E]" style={{ color: '#3A5568' }}>
               Global
             </Link>
           </div>

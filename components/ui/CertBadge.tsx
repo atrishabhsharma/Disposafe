@@ -15,13 +15,13 @@ export function CertBadge({ cert, compact = false }: CertBadgeProps) {
     );
   }
   return (
-    <div className="flex items-start gap-3 p-4 rounded-[12px] bg-surface border border-gold/20 hover:border-gold/50 transition-colors">
-      <div className="mt-0.5 w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center flex-shrink-0">
-        <span className="text-gold text-xs font-bold">✓</span>
+    <div className="flex items-start gap-3 p-4 rounded-[12px] transition-colors" style={{background:'#FAFCFE', border:'1px solid rgba(200,163,82,0.2)'}}>
+      <div className="mt-0.5 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{background:'rgba(200,163,82,0.12)'}}>
+        <span className="text-xs font-bold" style={{color:'#B8860B'}}>✓</span>
       </div>
       <div>
-        <p className="text-white font-semibold text-sm">{cert.shortName}</p>
-        <p className="text-muted text-xs mt-0.5">{cert.issuingBody}</p>
+        <p className="font-semibold text-sm" style={{color:'#0B1C2E'}}>{cert.shortName}</p>
+        <p className="text-xs mt-0.5" style={{color:'#52707F'}}>{cert.issuingBody}</p>
       </div>
     </div>
   );

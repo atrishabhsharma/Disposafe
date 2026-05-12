@@ -42,7 +42,7 @@ export default function CertificationsPage() {
                     </svg>
                   </div>
                   <div>
-                    <h2 className="font-heading font-bold text-white text-lg">{cert.name}</h2>
+                    <h2 className="font-heading font-bold text-lg" style={{color:"#060E1A"}}>{cert.name}</h2>
                     <p className="text-muted text-sm mt-0.5">{cert.issuingBody}</p>
                   </div>
                 </div>
@@ -51,22 +51,22 @@ export default function CertificationsPage() {
                 </span>
               </div>
 
-              <p className="text-white/70 text-sm leading-relaxed">{cert.description}</p>
+              <p className="text-sm leading-relaxed" style={{color:"#52707F"}}>{cert.description}</p>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-muted text-xs mb-1">Certificate No.</p>
-                  <p className="text-white text-sm font-mono">{cert.certificateNumber}</p>
+                  <p className="text-sm font-mono" style={{color:"#0B1C2E"}}>{cert.certificateNumber}</p>
                 </div>
                 <div>
                   <p className="text-muted text-xs mb-1">Valid Until</p>
-                  <p className="text-white text-sm">{new Date(cert.validUntil).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
+                  <p className="text-sm" style={{color:"#0B1C2E"}}>{new Date(cert.validUntil).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</p>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-white/8">
                 <p className="text-muted text-xs mb-2 uppercase tracking-wider font-medium">Scope</p>
-                <p className="text-white/60 text-sm">{cert.scope}</p>
+                <p className="text-sm" style={{color:"#7A95AA"}}>{cert.scope}</p>
               </div>
 
               {cert.hasPdf && (
@@ -99,7 +99,7 @@ export default function CertificationsPage() {
                 { q: 'Can we see the certificate?', a: 'Yes. Our current ISO 13485:2016 certificate is available for download above. We can also provide scoped declarations of conformity for specific product lines on request.' },
               ].map((item) => (
                 <div key={item.q} className="p-6 rounded-[12px] bg-surface border border-white/10">
-                  <h4 className="font-heading font-semibold text-white text-sm mb-2">{item.q}</h4>
+                  <h4 className="font-heading font-semibold text-sm mb-2" style={{color:"#060E1A"}}>{item.q}</h4>
                   <p className="text-muted text-sm leading-relaxed">{item.a}</p>
                 </div>
               ))}

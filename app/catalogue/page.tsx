@@ -9,13 +9,13 @@ function CatalogueForm() {
 
   if (submitted) {
     return (
-      <div className="p-8 rounded-[12px] bg-surface border border-primary/30 text-center flex flex-col items-center gap-4">
+      <div className="p-8 rounded-[12px] text-center flex flex-col items-center gap-4" style={{background:"#F0F9FF",border:"1px solid rgba(10,126,164,0.25)"}}>
         <div className="w-16 h-16 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center">
           <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-heading font-bold text-white text-xl">Ready to Download</h3>
+        <h3 className="font-heading font-bold text-xl" style={{color:"#060E1A"}}>Ready to Download</h3>
         <p className="text-muted text-sm">Your full product catalogue is ready. This includes all product lines, specifications, and technical data.</p>
         <a
           href="#"
@@ -27,7 +27,7 @@ function CatalogueForm() {
           </svg>
           Download Full Catalogue (PDF)
         </a>
-        <button onClick={() => setSubmitted(false)} className="text-muted text-sm hover:text-white transition-colors">Request a different format</button>
+        <button onClick={() => setSubmitted(false)} className="text-muted text-sm hover:text-primary transition-colors">Request a different format</button>
       </div>
     );
   }
@@ -35,26 +35,26 @@ function CatalogueForm() {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
-      className="p-8 rounded-[12px] bg-surface border border-white/10 flex flex-col gap-5"
+      className="p-8 rounded-[12px] flex flex-col gap-5" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.1)"}}
     >
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
           <label className="text-muted text-xs font-medium">Full Name *</label>
-          <input required type="text" placeholder="Your name" className="bg-dark border border-white/10 rounded-[8px] px-3 py-2.5 text-white text-sm placeholder-muted/50 focus:outline-none focus:border-primary/50 transition-colors" />
+          <input required type="text" placeholder="Your name" className="rounded-[8px] px-3 py-2.5 text-sm focus:outline-none transition-colors" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.18)",color:"#0B1C2E"}} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label className="text-muted text-xs font-medium">Company *</label>
-          <input required type="text" placeholder="Your organisation" className="bg-dark border border-white/10 rounded-[8px] px-3 py-2.5 text-white text-sm placeholder-muted/50 focus:outline-none focus:border-primary/50 transition-colors" />
+          <input required type="text" placeholder="Your organisation" className="rounded-[8px] px-3 py-2.5 text-sm focus:outline-none transition-colors" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.18)",color:"#0B1C2E"}} />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
           <label className="text-muted text-xs font-medium">Email Address *</label>
-          <input required type="email" placeholder="you@company.com" className="bg-dark border border-white/10 rounded-[8px] px-3 py-2.5 text-white text-sm placeholder-muted/50 focus:outline-none focus:border-primary/50 transition-colors" />
+          <input required type="email" placeholder="you@company.com" className="rounded-[8px] px-3 py-2.5 text-sm focus:outline-none transition-colors" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.18)",color:"#0B1C2E"}} />
         </div>
         <div className="flex flex-col gap-1.5">
           <label className="text-muted text-xs font-medium">Country *</label>
-          <input required type="text" placeholder="Your country" className="bg-dark border border-white/10 rounded-[8px] px-3 py-2.5 text-white text-sm placeholder-muted/50 focus:outline-none focus:border-primary/50 transition-colors" />
+          <input required type="text" placeholder="Your country" className="rounded-[8px] px-3 py-2.5 text-sm focus:outline-none transition-colors" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.18)",color:"#0B1C2E"}} />
         </div>
       </div>
       <button
@@ -72,7 +72,7 @@ export default function CataloguePage() {
   return (
     <div className="pt-32 min-h-screen">
       {/* Hero */}
-      <section className="py-20 border-b border-white/8">
+      <section className="py-20" style={{borderBottom:"1px solid rgba(11,28,46,0.08)"}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
@@ -84,7 +84,7 @@ export default function CataloguePage() {
               />
               <div className="mt-8 space-y-3">
                 {['200+ Product SKUs with full specifications', 'Variant tables — gauges, sizes, and colour codes', 'Applicable certifications per product line', 'OEM and private label capability notes', 'Regulatory status by market'].map((f) => (
-                  <div key={f} className="flex items-center gap-2.5 text-sm text-white/70">
+                  <div key={f} className="flex items-center gap-2.5 text-sm" style={{color:"#52707F"}}>
                     <svg className="w-4 h-4 text-accent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -108,8 +108,8 @@ export default function CataloguePage() {
         />
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {categories.map((cat) => (
-            <div key={cat.slug} className="p-5 rounded-[12px] bg-surface border border-white/10 hover:border-primary/40 transition-all duration-300 flex flex-col gap-3">
-              <h4 className="font-heading font-semibold text-white text-sm">{cat.name}</h4>
+            <div key={cat.slug} className="p-5 rounded-[12px] hover:border-primary/40 transition-all duration-300 flex flex-col gap-3" style={{background:"#FFFFFF",border:"1px solid rgba(11,28,46,0.1)"}}>
+              <h4 className="font-heading font-semibold text-sm" style={{color:"#0B1C2E"}}>{cat.name}</h4>
               <p className="text-muted text-xs flex-1">{cat.productCount}+ products covered</p>
               <a
                 href="#"
