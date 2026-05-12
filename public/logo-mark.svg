@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Navy/indigo piece — left arm + bottom arm (behind) -->
+  <path d="M0 16 H32 V48 H16 V32 H0 Z" fill="#1D1672"/>
+  <!-- Sky-blue piece — top arm + center + right arm (front) -->
+  <path d="M16 0 H32 V16 H48 V32 H16 Z" fill="#2596D0"/>
+</svg>

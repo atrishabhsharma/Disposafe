@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <!-- Cross mark -->
+  <!-- Navy piece (behind) — left arm + bottom arm -->
+  <path d="M0 16 H32 V48 H16 V32 H0 Z" fill="#1D1672"/>
+  <!-- Sky-blue piece (front) — top arm + center + right arm -->
+  <path d="M16 0 H32 V16 H48 V32 H16 Z" fill="#2596D0"/>
+
+  <!-- Wordmark -->
+  <text
+    x="60"
+    y="35"
+    font-family="'Syne', 'Arial Black', sans-serif"
+    font-weight="800"
+    font-size="30"
+    letter-spacing="-0.5"
+    fill="#1D1672"
+  >Disposafe</text>
+</svg>
